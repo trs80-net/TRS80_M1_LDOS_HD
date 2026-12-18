@@ -1,0 +1,44 @@
+TRS-80 MODEL I · LDOS 5.3.1
+
+The boot floppy is ldos531-boot.dsk. The hard drive is ldos531-hard4.hdv.
+Keep the two images together. The hard drive contains one partition named
+HARD4, with 153 cylinders and 4 heads.
+
+START THE EMULATOR
+
+Open a terminal on your desktop and run these two lines.
+
+    cd ~/Projects/TRS-80-LDOS-5.3.1
+    ../trs80gp -m1 -d0 ldos531-boot.dsk -h0 ldos531-hard4.hdv
+
+This uses the default Model I ROM 1.3. To use ROM 1.2, run this command
+from the same directory.
+
+    ../trs80gp -m1 -r2 -d0 ldos531-boot.dsk -h0 ldos531-hard4.hdv
+
+Both ROMs were tested by fully exiting trs80gp and starting it again.
+The driver floppy is only needed for initial setup.
+
+AT THE LDOS SCREEN
+
+1. At Date ?, enter 12/18/90 and press Enter.
+2. At Time ?, press Enter.
+3. At LDOS Ready, type FREE and press Enter. Look for drive :4, HARD4.
+4. Type DIR :4 and press Enter. The test file RSFORM1/CMD should appear.
+
+USING THE HARD DRIVE
+
+LDOS drive :0 is the boot floppy. LDOS drive :4 is the hard drive, which
+is attached to emulator hard drive slot 0 with -h0.
+
+To copy MYFILE/TXT from the boot floppy to the hard drive, type the
+following at LDOS Ready. Substitute the name of your file.
+
+    COPY MYFILE/TXT:0 :4
+
+Close trs80gp normally so it can save any disk changes. Start it again
+with the same launch command. The boot floppy already contains the
+saved drive configuration.
+
+Use RSFORM1 only on a blank image you intend to format. Running
+RSFORM1 :4 on this hard drive would erase its files.
